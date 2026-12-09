@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Coffee Queue - เมนูร้านกาแฟในมหาวิทยาลัย</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <h1>Campus Coffee Queue</h1>
+      <p>ระบบสั่งกาแฟในมหาวิทยาลัย</p>
+    </div>
+    <nav aria-label="การนำทางหลัก">
+      <a href="#menu">รายการเครื่องดื่ม</a>
+      <a href="#order">สั่งเครื่องดื่ม</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- ส่วนแสดงรายการเมนู -->
+    <section id="menu" aria-labelledby="menu-title">
+      <h2 id="menu-title">รายการเครื่องดื่ม</h2>
+      <div class="menu-grid">
+        <article class="drink-card">
+          <h3>เอสเปรสโซ (Espresso)</h3>
+          <p>กาแฟเข้มข้นสกัดสดใหม่</p>
+          <p class="price">60 บาท</p>
+        </article>
+
+        <article class="drink-card">
+          <h3>อเมริกาโนเย็น (Iced Americano)</h3>
+          <p>เอสเปรสโซ 2 ช็อต ผสมน้ำเย็นและน้ำแข็ง</p>
+          <p class="price">65 บาท</p>
+        </article>
+
+        <article class="drink-card">
+          <h3>ลาเต้เย็น (Iced Latte)</h3>
+          <p>เอสเปรสโซ นมสด และน้ำแข็ง แยกชั้นสวยงาม</p>
+          <p class="price">75 บาท</p>
+        </article>
+
+        <article class="drink-card">
+          <h3>ชาไทยเย็น (Iced Thai Tea)</h3>
+          <p>ชาไทยสูตรเข้มข้น หอมหวานมัน</p>
+          <p class="price">60 บาท</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ส่วนแบบฟอร์มสั่งเครื่องดื่ม -->
+    <section id="order" aria-labelledby="order-title" class="order-section">
+      <h2 id="order-title">สั่งเครื่องดื่ม</h2>
+      <form action="#" method="post">
+        <div class="field">
+          <label for="customer-name">ชื่อผู้รับแก้ว</label>
+          <input id="customer-name" name="customerName" type="text" placeholder="เช่น มะลิ" required>
+        </div>
+
+        <div class="field">
+          <label for="drink">เลือกเครื่องดื่ม</label>
+          <select id="drink" name="drinkId" required>
+            <option value="">-- กรุณาเลือกเครื่องดื่ม --</option>
+            <option value="espresso-hot">เอสเปรสโซ (60 บาท)</option>
+            <option value="americano-iced">อเมริกาโนเย็น (65 บาท)</option>
+            <option value="latte-iced">ลาเต้เย็น (75 บาท)</option>
+            <option value="Iced-Thai-Tea">ชาไทยเย็น (60 บาท)</option>
+          </select>
+        </div>
+
+        <fieldset class="field">
+          <legend>ระดับความหวาน</legend>
+          <label><input type="radio" name="sweetness" value="0"> ไม่หวาน (0%)</label>
+          <label><input type="radio" name="sweetness" value="50" checked> หวานน้อย (50%)</label>
+          <label><input type="radio" name="sweetness" value="100"> หวานปกติ (100%)</label>
+        </fieldset>
+
+        <button type="submit" class="btn-submit">ยืนยันคำสั่งซื้อ</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>เปิดทุกวันจันทร์ - ศุกร์ เวลา 07:30 - 16:30 น. | อาคารเรียนรวม</p>
+  </footer>
+</body>
+</html>
