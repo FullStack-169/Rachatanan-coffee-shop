@@ -18,7 +18,7 @@ export function requireStaff(req, res, next) {
         type: "https://campus-coffee.local/problems/unauthorized",
         status: 401,
         title: "ไม่มีสิทธิ์เข้าถึงส่วนจัดการของพนักงาน",
-        detail: "กรุณาระบุรหัสผ่านพนักงาน (x-api-key) ที่ถูกต้อง"
+        detail: "กรุณาระบุรหัสผ่านพนักงานที่ถูกต้อง"
       })
     );
   }
