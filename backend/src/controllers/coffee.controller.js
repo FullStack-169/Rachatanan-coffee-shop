@@ -26,5 +26,23 @@ export const coffeeController = {
     } catch (err) {
       next(err);
     }
+  },
+
+  async patchOrderStatus(req, res, next) {
+    try {
+      const updated = await coffeeService.changeOrderStatus(req.params.id, req.body?.status);
+      console.info(
+        JSON.stringify({
+          event: "ORDER_STATUS_UPDATED",
+          actor: req.staffRole,
+          orderId: updated.id,
+          newStatus: updated.status,
+          timestamp: new Date().toISOString()
+        })
+      );
+      res.status(200).json({ data: updated });
+    } catch (err) {
+      next(err);
+    }
   }
 };

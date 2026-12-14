@@ -43,5 +43,16 @@ export const coffeeRepository = {
       [drinkId, customerName, sweetness]
     );
     return mapOrderRow(result.rows[0]);
+  },
+
+  async updateOrderStatus(id, status) {
+    const result = await pool.query(
+      `UPDATE orders
+       SET status = $1
+       WHERE id = $2
+       RETURNING id, queue_number, drink_id, customer_name, sweetness, status, created_at`,
+      [status, id]
+    );
+    return result.rows[0] ? mapOrderRow(result.rows[0]) : null;
   }
 };

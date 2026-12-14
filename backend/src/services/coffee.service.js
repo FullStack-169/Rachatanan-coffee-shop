@@ -1,6 +1,8 @@
 import { ProblemError } from "../errors/ProblemError.js";
 import { coffeeRepository } from "../repositories/coffee.repository.js";
 
+const ALLOWED_STATUSES = ["received", "preparing", "ready", "completed"];
+
 export const coffeeService = {
   async listDrinks() {
     return coffeeRepository.findAllDrinks();
@@ -46,5 +48,38 @@ export const coffeeService = {
       customerName,
       sweetness
     });
+  },
+
+  async changeOrderStatus(orderId, status) {
+    const numericId = Number(orderId);
+    if (!Number.isInteger(numericId) || numericId <= 0) {
+      throw new ProblemError({
+        type: "https://campus-coffee.local/problems/validation",
+        status: 422,
+        title: "รหัสคำสั่งซื้อไม่ถูกต้อง",
+        detail: "รหัสคำสั่งซื้อต้องเป็นตัวเลขจำนวนเต็มบวก"
+      });
+    }
+
+    if (!ALLOWED_STATUSES.includes(status)) {
+      throw new ProblemError({
+        type: "https://campus-coffee.local/problems/validation",
+        status: 422,
+        title: "สถานะคำสั่งซื้อไม่ถูกต้อง",
+        detail: `สถานะต้องเป็นหนึ่งใน: ${ALLOWED_STATUSES.join(", ")}`
+      });
+    }
+
+    const updated = await coffeeRepository.updateOrderStatus(numericId, status);
+    if (!updated) {
+      throw new ProblemError({
+        type: "https://campus-coffee.local/problems/not-found",
+        status: 404,
+        title: "ไม่พบคำสั่งซื้อ",
+        detail: `ไม่พบคำสั่งซื้อหมายเลข ID ${numericId}`
+      });
+    }
+
+    return updated;
   }
 };

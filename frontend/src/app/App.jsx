@@ -3,7 +3,7 @@ import { SearchForm } from "../features/menu/SearchForm";
 import { DrinkList } from "../features/menu/DrinkList";
 import { OrderForm } from "../features/orders/OrderForm";
 import { QueueBoard } from "../features/orders/QueueBoard";
-import { fetchDrinks, fetchOrders, submitOrder } from "../services/orders.api";
+import { fetchDrinks, fetchOrders, submitOrder, updateOrderStatus } from "../services/orders.api";
 
 const FALLBACK_DRINKS = [
   { id: "espresso-hot", name: "เอสเปรสโซ (Espresso)", description: "กาแฟเข้มข้นสกัดสดใหม่", price: 60, available: true },
@@ -69,6 +69,12 @@ export default function App() {
     }
   }
 
+  async function handleAdvanceStatus(orderId, nextStatus, staffKey) {
+    const response = await updateOrderStatus(orderId, nextStatus, staffKey);
+    const updated = response.data;
+    setOrders((prev) => prev.map((item) => (item.id === updated.id ? updated : item)));
+  }
+
   const visibleDrinks = drinks.filter((drink) =>
     drink.name.toLocaleLowerCase("th").includes(query.trim().toLocaleLowerCase("th"))
   );
@@ -97,10 +103,11 @@ export default function App() {
         />
 
         <QueueBoard
-          orders={orders}
-          drinks={drinks}
-          loading={loadingQueue}
-          error={apiNotice}
+         orders={orders}
+         drinks={drinks}
+         loading={loadingQueue}
+         error={apiNotice}
+         onAdvanceStatus={handleAdvanceStatus}
         />
       </main>
     </div>

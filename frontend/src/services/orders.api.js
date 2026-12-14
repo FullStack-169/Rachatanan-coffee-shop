@@ -15,3 +15,13 @@ export function submitOrder(draft, { signal } = {}) {
     signal
   });
 }
+
+export function updateOrderStatus(orderId, status, staffKey) {
+  return apiRequest(`/orders/${orderId}/status`, {
+    method: "PATCH",
+    headers: {
+      "x-api-key": staffKey
+    },
+    body: JSON.stringify({ status })
+  });
+}
