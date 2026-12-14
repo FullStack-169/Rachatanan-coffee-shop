@@ -1,13 +1,50 @@
+# Campus Coffee Queue (ระบบสั่งเครื่องดื่มและติดตามคิว)
 
-# Campus Coffee Queue (ระบบคิวร้านกาแฟในมหาวิทยาลัย)
-
-ผุ้จัดทำ : นายรชตนันท์ นำสินจรรยาสุข
+ผู้จัดทำ : นายรชตนันท์ นำสินจรรยาสุข
 
 เลขทะเบียน : 6809700088
 
-## เส้นทางของคำสั่งซื้อ (บทที่ 1)
+เว็บแอปพลิเคชัน Full-Stack สำหรับสั่งเครื่องดื่มและติดตามสถานะคิวแบบเรียลไทม์ พัฒนาด้วยสถาปัตยกรรม 3-Tier (React + Node.js/Express + PostgreSQL)
 
-1. ลูกค้าเลือกเครื่องดื่มและระดับความหวานผ่านหน้าเว็บ (Frontend)
-2. เบราว์เซอร์ส่งคำขอผ่าน HTTP/API ไปยังเซิร์ฟเวอร์ (Backend)
-3. เซิร์ฟเวอร์ตรวจสอบข้อมูลและบันทึกลงฐานข้อมูล (Database)
-4. ระบบส่งหมายเลขคิวกลับมาแสดงผลที่หน้าจอของลูกค้า
+## โครงสร้างโปรเจกต์
+
+- `frontend/` — React (Vite) แยกตาม Feature (`drinks`, `orders`) และ Service Layer
+- `backend/` — Node.js + Express แยกโครงสร้าง 4 ชั้น (`routes`, `controllers`, `services`, `repositories`)
+- `docker-compose.yml` — คอนเทนเนอร์ฐานข้อมูล PostgreSQL 17 พร้อม Volume เก็บข้อมูลถาวร
+
+
+## ขั้นตอนการติดตั้งและรันระบบ
+
+### 1. เปิดฐานข้อมูล PostgreSQL ด้วย Docker
+
+```bash
+docker compose up -d
+```
+
+
+
+### 2. ตั้งค่าและรัน Backend (พอร์ต 3000)
+
+```Bash
+   cd backend
+   npm install
+   cp ../.env.example .env
+   npm run dev
+```
+
+
+### 3. ตั้งค่าและรัน Frontend (พอร์ต 5173)
+
+```Bash
+   cd frontend
+   npm install
+   npm run dev
+```
+
+
+### 4. การรันชุดทดสอบอัตโนมัติ (Backend Integration Tests)
+
+```Bash
+   cd backend
+   npm test
+```
